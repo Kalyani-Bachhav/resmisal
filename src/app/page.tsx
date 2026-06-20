@@ -1,66 +1,93 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import { useState } from 'react';
+import { useMenu } from '@/context/MenuContext';
+import MisalCard from '@/components/MisalCard';
 
-export default function Home() {
+const FILTERS = ['All', 'Classic', 'Spicy', 'Street Style', 'Mild', 'Special'];
+
+export default function HomePage() {
+  const { items, loading } = useMenu();
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  const filtered = activeFilter === 'All'
+    ? items
+    : items.filter((item) => item.category === activeFilter);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-eyebrow">🌶️ Maharashtra's Finest Since 1985</div>
+        <h1 className="hero-title">
+          The Art of<br />
+          <span>Authentic Misal</span>
+        </h1>
+        <p className="hero-subtitle">
+          From fiery Kolhapuri to the mild Nashik — every bowl tells a story of tradition,
+          spice, and soul. Crafted fresh, served hot.
+        </p>
+        <div className="hero-stats">
+          <div className="hero-stat">
+            <span className="hero-stat-num">5+</span>
+            <span className="hero-stat-label">Misal Varieties</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-num">40+</span>
+            <span className="hero-stat-label">Years of Legacy</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-num">100%</span>
+            <span className="hero-stat-label">Pure Vegetarian</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-num">⭐ 4.9</span>
+            <span className="hero-stat-label">Customer Rating</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section className="section">
+        <div className="section-header">
+          <h2 className="section-title">Our Misal Menu</h2>
+          <p className="section-subtitle">
+            Each Misal is crafted with fresh sprouts, house-ground masalas, and generations of know-how.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Filters */}
+        <div className="filter-bar">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              id={`filter-${f.toLowerCase().replace(/\s+/g, '-')}`}
+              className={`filter-chip${activeFilter === f ? ' active' : ''}`}
+              onClick={() => setActiveFilter(f)}
+            >
+              {f}
+            </button>
+          ))}
         </div>
-      </main>
-    </div>
+
+        {loading ? (
+          <div className="loading-grid">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="skeleton skeleton-card" />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--color-text-muted)' }}>
+            <div style={{ fontSize: 48, marginBottom: 16 }}>🍽️</div>
+            <p>No Misal found in this category.</p>
+          </div>
+        ) : (
+          <div className="menu-grid">
+            {filtered.map((item) => (
+              <MisalCard key={item.id} item={item} />
+            ))}
+          </div>
+        )}
+      </section>
+    </>
   );
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "name": "Puneri Misal",
+    "description": "The authentic Pune-style Misal with sprouted moth beans simmered in a tangy, mildly spiced gravy. Topped with crispy farsan, fresh onions, and a generous squeeze of lemon. Served with soft buttered pav.",
+    "price": 120,
+    "spiceLevel": 2,
+    "category": "Classic",
+    "image": "/puneri_misal.png",
+    "isAvailable": true,
+    "isVeg": true,
+    "badge": "Bestseller"
+  },
+  {
+    "id": "2",
+    "name": "Kolhapuri Misal",
+    "description": "A fiery Kolhapuri masterpiece with intensely spiced red tarri (rassa). Made with matki sprouts cooked in a bold, oil-rich gravy with authentic Kolhapuri masala. Topped with thick sev and raw onions. Not for the faint-hearted!",
+    "price": 140,
+    "spiceLevel": 5,
+    "category": "Spicy",
+    "image": "/kolhapuri_misal.png",
+    "isAvailable": true,
+    "isVeg": true,
+    "badge": "Fiery Hot"
+  },
+  {
+    "id": "3",
+    "name": "Mumbai Misal",
+    "description": "Street-style Mumbai Misal Pav as served by the legendary street vendors. Usal made with mixed sprouts, topped with crunchy sev mixture, diced tomatoes, onions, and green chutney. Pure Mumbai nostalgia in every bite.",
+    "price": 130,
+    "spiceLevel": 3,
+    "category": "Street Style",
+    "image": "/mumbai_misal.png",
+    "isAvailable": true,
+    "isVeg": true,
+    "badge": "Street Style"
+  },
+  {
+    "id": "4",
+    "name": "Nashik Misal",
+    "description": "The milder, herb-forward Nashik variant crafted for those who prefer flavour over fire. Sprouted moong in a light, fragrant broth with green coriander-mint chutney, topped with fine sev and a garnish of fresh coconut.",
+    "price": 125,
+    "spiceLevel": 1,
+    "category": "Mild",
+    "image": "/nashik_misal.png",
+    "isAvailable": true,
+    "isVeg": true,
+    "badge": "Mild & Fresh"
+  },
+  {
+    "id": "5",
+    "name": "Special Tarri Misal",
+    "description": "Our chef's signature creation — premium matki sprouts slow-cooked in a rich, aromatic tarri served alongside in a separate bowl. Topped with thick sev, grated coconut, crispy fried onions, and lemon zest. A royal Misal experience.",
+    "price": 160,
+    "spiceLevel": 4,
+    "category": "Special",
+    "image": "/tarri_misal.png",
+    "isAvailable": true,
+    "isVeg": true,
+    "badge": "Chef's Special"
+  }
+]
